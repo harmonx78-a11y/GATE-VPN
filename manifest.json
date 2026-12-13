@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "GATE — VLESS через Xray",
+  "version": "1.0.0",
+  "description": "Включает VPN через Xray-core по рабочим ключам из vless-checker.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm1E3FdLDf4U/tKt1ljbN+0e7yUW8uO8H+sdqQi6nWr+6mAqdg54kmI4fN/eADQXM6+Q2Hfbms2/Q/WOSMyDbxU8ZPJQDdXwOBNXjJ87f4s5LoXvy2hfnyg3M/xxT5eC5wZ8Dr7DuTky57U9gjWCmPWAeNsyR3j6s78QbImuI9HU2mMrcCWs4d5Jv2CGgfQmW6rUJxtw0fG0S5PDnrcTCtCm/FEE6xoEByBYgs+RiU5PDm5gU/SYboySariadHB0NSgYRKa4k4MuUpy0iSM7rMZizx3GqCT1Yrw2+z1P8NZorhN7DfubpPRYtX22/pXtidM8D7Ellt5as0BZqhCTNdQIDAQAB",
+  "minimum_chrome_version": "110",
+  "permissions": [
+    "proxy",
+    "storage",
+    "nativeMessaging",
+    "alarms",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "https://tiagorrg.github.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GATE"
+  },
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://tiagorrg.github.io/vless-checker/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
