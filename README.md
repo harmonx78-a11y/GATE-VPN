@@ -31,8 +31,9 @@
 
 Нужно:
 
-- браузер на Chromium: Chrome, Edge, Brave, Vivaldi, Chromium
-- [Python 3](https://www.python.org/downloads/). На Windows при установке отметь галочку **Add python.exe to PATH**
+- Windows 10 или 11
+- Chrome, Edge или Brave
+- [Python 3](https://www.python.org/downloads/). При установке отметь галочку **Add python.exe to PATH**
 
 ### Шаг 1. Скачать проект
 
@@ -57,28 +58,18 @@ git clone https://github.com/harmonx78-a1ly/GATE-VPN.git
 python host/install.py
 ```
 
-На Linux и macOS команда `python3 host/install.py`.
-
 #### Вариант: поставить Xray самому
 
 Если автоматическая загрузка не проходит (GitHub заблокирован или нет сети), скачай xray-core вручную:
 
-1. Открой [Xray-core releases](https://github.com/XTLS/Xray-core/releases/latest) и скачай архив под свою систему:
-
-   | Система | Файл |
-   |---|---|
-   | Windows 64-bit | `Xray-windows-64.zip` |
-   | Linux 64-bit | `Xray-linux-64.zip` |
-   | macOS Intel | `Xray-macos-64.zip` |
-   | macOS Apple Silicon | `Xray-macos-arm64-v8a.zip` |
-
-2. Распакуй архив в папку `host/bin` (создай её, если нет), чтобы получилось `host/bin/xray.exe` или `host/bin/xray`. На Linux и macOS сделай файл исполняемым: `chmod +x host/bin/xray`.
-3. Либо положи `xray` в любую папку из `PATH`, хост найдёт его там.
+1. Открой [Xray-core releases](https://github.com/XTLS/Xray-core/releases/latest) и скачай `Xray-windows-64.zip`.
+2. Распакуй архив в папку `host/bin` (создай её, если нет), чтобы получилось `host/bin/xray.exe`.
+3. Либо положи `xray.exe` в любую папку из `PATH`, хост найдёт его там.
 4. Всё равно запусти `host/install.py`. Xray он уже не скачивает, но регистрирует хост в браузере, без этого расширение не сможет с ним связаться.
 
 ### Шаг 3. Добавить расширение
 
-1. Открой `chrome://extensions` (в Edge `edge://extensions`).
+1. Открой `chrome://extensions` (в Edge `edge://extensions`, в Brave `brave://extensions`).
 2. Включи **Режим разработчика**.
 3. Нажми **Загрузить распакованное** и выбери папку проекта, в которой лежит `manifest.json`.
 4. Закрепи иконку: нажми на значок пазла и на булавку рядом с GATE VPN.
@@ -111,7 +102,6 @@ python host/install.py
 | Xray не запускается | Порт `10808` занят другой программой. Закрой её. Подробности ошибки Xray видны в уведомлении и в `host/run/xray.log` |
 | Список ключей пуст | Нажми «Обновить». Если не помогает, проверь, открывается ли сайт vless-checker |
 | Вкладка «Белые списки» пуста | Данные в `keys.json` не помечены как белые списки. Создай issue с содержимым файла |
-| Не работает на Linux | Браузеры из Snap и Flatpak не видят хост в `~/.config`. Используй версию из deb/rpm или с официального сайта |
 | Проект перенёс в другую папку | Запусти `host/install.py` заново |
 
 ## Обновление и удаление
@@ -122,8 +112,7 @@ python host/install.py
 
 1. Удали расширение на странице `chrome://extensions`.
 2. Удали регистрацию хоста:
-   - Windows: ключи `...\NativeMessagingHosts\com.vlessgate.xray` в `HKEY_CURRENT_USER\Software\Google\Chrome`, `Microsoft\Edge` и `BraveSoftware\Brave-Browser` через `regedit`
-   - Linux и macOS: файл `com.vlessgate.xray.json` в папке `NativeMessagingHosts` твоего браузера
+   - открой `regedit` и удали ключи `...\NativeMessagingHosts\com.vlessgate.xray` в `HKEY_CURRENT_USER\Software\Google\Chrome`, `Microsoft\Edge` и `BraveSoftware\Brave-Browser`
 3. Удали папку проекта.
 
 ## Структура проекта
