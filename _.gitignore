@@ -1,0 +1,7 @@
+host/bin/
+host/run/
+host/host.bat
+host/host.sh
+host/com.vlessgate.xray.json
+__pycache__/
+*.pem
