@@ -2,7 +2,8 @@
 
 Браузерное расширение, которое включает VPN через [Xray-core](https://github.com/XTLS/Xray-core) по рабочим VLESS-ключам из [VLESS Key Checker](https://tiagorrg.github.io/vless-checker/).
 
-Чёрно-белый интерфейс, подключение в один клик, выбор страны и режима (обычный VPN или белые списки).<img width="361" height="577" alt="image" src="https://github.com/user-attachments/assets/7fa4a4c3-4b6d-4d4f-a32c-0c27072a7cad" />
+Чёрно-белый интерфейс, подключение в один клик, выбор страны и режима (обычный VPN или белые списки).<img width="357" height="574" alt="image" src="https://github.com/user-attachments/assets/2c072d94-26f9-4031-8153-42763c62abbe" />
+
 
 
 ## Содержание
