@@ -109,7 +109,21 @@ def register(launcher):
         print(f'Хост зарегистрирован: {base}')
 
 
+def pause():
+    if WIN:
+        try:
+            input('Нажми Enter, чтобы закрыть окно...')
+        except EOFError:
+            pass
+
+
 if __name__ == '__main__':
-    ensure_xray()
-    register(write_launcher())
-    print('Готово. Полностью перезапусти браузер.')
+    try:
+        ensure_xray()
+        register(write_launcher())
+        print('Готово. Полностью перезапусти браузер.')
+    except SystemExit as exc:
+        print(exc)
+    except Exception as exc:
+        print(f'Ошибка: {exc}')
+    pause()
