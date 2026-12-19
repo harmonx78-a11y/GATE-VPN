@@ -2,13 +2,16 @@
 
 Браузерное расширение, которое включает VPN через [Xray-core](https://github.com/XTLS/Xray-core) по рабочим VLESS-ключам из [VLESS Key Checker](https://tiagorrg.github.io/vless-checker/).
 
-Чёрно-белый интерфейс, подключение в один клик, выбор страны и режима (обычный VPN или белые списки).<img width="357" height="574" alt="image" src="https://github.com/user-attachments/assets/2c072d94-26f9-4031-8153-42763c62abbe" /> <img width="358" height="577" alt="image" src="https://github.com/user-attachments/assets/d527ae25-631a-48eb-aa46-46a7fb1cfd03" />
+Чёрно-белый интерфейс, подключение в один клик, выбор страны и режима (обычный VPN или белые списки).
 
-
-
+<p align="center">
+  <img width="357" height="574" alt="Главный экран GATE VPN" src="https://github.com/user-attachments/assets/2c072d94-26f9-4031-8153-42763c62abbe" />
+  <img width="358" height="577" alt="Список серверов GATE VPN" src="https://github.com/user-attachments/assets/d527ae25-631a-48eb-aa46-46a7fb1cfd03" />
+</p>
 
 ## Содержание
 
+- [Быстрый старт](#быстрый-старт)
 - [Как это работает](#как-это-работает)
 - [Установка](#установка)
 - [Использование](#использование)
@@ -17,6 +20,16 @@
 - [Структура проекта](#структура-проекта)
 - [Предупреждение](#предупреждение)
 - [Благодарности и лицензии](#благодарности-и-лицензии)
+
+## Быстрый старт
+
+1. Скачай проект (**Code → Download ZIP**) и распакуй в постоянную папку.
+2. Дважды кликни `host/install.py`.
+3. В `chrome://extensions` включи режим разработчика и нажми **Загрузить распакованное**.
+4. Полностью перезапусти браузер.
+5. Открой расширение, дождись метки **XRAY** и нажми большую кнопку.
+
+Подробности и решение проблем ниже.
 
 ## Как это работает
 
@@ -38,12 +51,14 @@
 - Chrome, Edge или Brave
 - [Python 3](https://www.python.org/downloads/). При установке отметь галочку **Add python.exe to PATH**
 
+Проверить, что Python установлен правильно, можно командой `python --version` в терминале.
+
 ### Шаг 1. Скачать проект
 
 Нажми на странице репозитория **Code → Download ZIP** и распакуй архив в папку, которую потом не будешь удалять или переносить. Или клонируй:
 
 ```
-git clone https://github.com/harmonx78-a1ly/GATE-VPN
+git clone https://github.com/harmonx78-a11y/GATE-VPN
 ```
 
 Расширение работает из этой папки, поэтому после установки её нельзя перемещать. Если переместил, повтори шаг 2.
@@ -101,11 +116,14 @@ python host/install.py
 |---|---|
 | «НЕТ ХОСТА» | Запусти `host/install.py` ещё раз и полностью перезапусти браузер |
 | «НЕТ XRAY» | Положи xray в `host/bin` или запусти `install.py`, чтобы он скачал его |
-| Ошибка «Сервер не отвечает» | Ключ мог перестать работать, выбери другой сервер |
+| «Сервер не отвечает» | Ключ мог перестать работать, выбери другой сервер |
 | Xray не запускается | Порт `10808` занят другой программой. Закрой её. Подробности ошибки Xray видны в уведомлении и в `host/run/xray.log` |
 | Список ключей пуст | Нажми «Обновить». Если не помогает, проверь, открывается ли сайт vless-checker |
-| Вкладка «Белые списки» пуста | Данные в `keys.json` не помечены как белые списки. Создай issue с содержимым файла |
-| Проект перенёс в другую папку | Запусти `host/install.py` заново |
+| Вкладка «Белые списки» пуста | Данные в `keys.json` не помечены как белые списки. [Создай issue](https://github.com/harmonx78-a11y/GATE-VPN/issues) и приложи содержимое файла |
+| Проект перенесён в другую папку | Запусти `host/install.py` заново |
+| Двойной клик по `install.py` ничего не делает | Запусти `python host/install.py` из терминала и посмотри ошибку. Чаще всего Python не добавлен в `PATH` |
+
+Если ничего не помогло, [создай issue](https://github.com/harmonx78-a11y/GATE-VPN/issues): укажи браузер, версию Windows и приложи текст из `host/run/xray.log`.
 
 ## Обновление и удаление
 
@@ -114,8 +132,15 @@ python host/install.py
 **Удаление.**
 
 1. Удали расширение на странице `chrome://extensions`.
-2. Удали регистрацию хоста:
-   - открой `regedit` и удали ключи `...\NativeMessagingHosts\com.vlessgate.xray` в `HKEY_CURRENT_USER\Software\Google\Chrome`, `Microsoft\Edge` и `BraveSoftware\Brave-Browser`
+2. Удали регистрацию хоста. Проще всего командами в терминале (Win+R → `cmd`), для тех браузеров, которыми пользовался:
+
+   ```
+   reg delete "HKCU\Software\Google\Chrome\NativeMessagingHosts\com.vlessgate.xray" /f
+   reg delete "HKCU\Software\Microsoft\Edge\NativeMessagingHosts\com.vlessgate.xray" /f
+   reg delete "HKCU\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.vlessgate.xray" /f
+   ```
+
+   Или вручную: открой `regedit` и удали ключ `com.vlessgate.xray` по тем же путям.
 3. Удали папку проекта.
 
 ## Структура проекта
@@ -127,6 +152,7 @@ python host/install.py
 | `lib.js` | разбор ключей, сборка конфига Xray |
 | `popup.html`, `popup.css`, `popup.js` | интерфейс |
 | `content.js` | кнопка на странице vless-checker |
+| `icon.png` | иконка расширения |
 | `host/host.py` | native messaging host, запускает и останавливает xray |
 | `host/install.py` | установка xray-core и регистрация хоста |
 
